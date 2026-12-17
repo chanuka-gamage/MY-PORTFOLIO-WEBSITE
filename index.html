@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chanuka Gamage | Software Developer & Cyber Security Enthusiast</title>
+  <meta name="description" content="Portfolio of Chanuka Gamage – software developer, web developer, CTF player and cyber security enthusiast." />
+  <meta name="theme-color" content="#07031a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307031a' stroke='%2300e5ff' stroke-width='4'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23b44dff'%3ECG%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { sans: ['Poppins','sans-serif'], display: ['Orbitron','sans-serif'] },
+      colors: { neon: { cyan:'#00e5ff', purple:'#b44dff', pink:'#ff3df2', bg:'#07031a' } }
+    } } };
+  </script>
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="font-sans text-white bg-neon-bg antialiased">
+  <!-- Animated background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div id="cursor-glow" aria-hidden="true"></div>
+  <div id="scroll-progress"></div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header id="navbar" class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="logo" data-tab="home">
+        <span class="logo-box">CG</span>
+        <span class="logo-text">Chanuka Gamage</span>
+      </a>
+
+      <nav id="nav-links" class="nav-links" aria-label="Main">
+        <a href="#home" data-tab="home">Home</a>
+        <a href="#about" data-tab="about">About</a>
+        <a href="#skills" data-tab="skills">Skills</a>
+        <a href="#projects" data-tab="projects">Projects</a>
+        <a href="#education" data-tab="education">Education &amp; Experience</a>
+        <a href="#contact" data-tab="contact">Contact</a>
+        <a href="cv/Chanuka_Gamage_CV.pdf" download class="btn-cv nav-cv-mobile"><i class="fa-solid fa-download"></i> Download CV</a>
+      </nav>
+
+      <a href="cv/mycv.pdf" download class="btn-cv nav-cv-desktop">Download CV <i class="fa-solid fa-download"></i></a>
+      <button id="menu-btn" class="menu-btn" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ===================== HOME ===================== -->
+    <section id="home" class="tab-section">
+      <div class="container home-grid">
+        <div class="home-text">
+          <span class="chip reveal"><i class="fa-solid fa-hand wave"></i> Welcome to my Portfolio</span>
+          <h1 class="hero-title reveal">Hi, I’m <span class="grad-text glitch" data-text="Chanuka Gamage">Chanuka Gamage</span></h1>
+          <p class="typing reveal"><i class="fa-solid fa-angle-right"></i> <span id="typed"></span><span class="cursor">|</span></p>
+
+          <div class="role-tags reveal">
+            <span><i class="fa-solid fa-code"></i> Software Developer</span>
+            <span><i class="fa-solid fa-globe"></i> Web Developer</span>
+            <span><i class="fa-regular fa-lightbulb"></i> Tech Enthusiast</span>
+            <span><i class="fa-solid fa-cloud"></i> Cloud / Network</span>
+            <span><i class="fa-solid fa-flag"></i> CTF Player</span>
+            <span><i class="fa-solid fa-shield-halved"></i> Cyber Security Enthusiast</span>
+            <span><i class="fa-solid fa-magnifying-glass"></i> Researcher</span>
+          </div>
+
+          <p class="lead reveal">A passionate developer, security enthusiast and researcher who builds modern web applications, explores cloud &amp; network technologies, participates in CTF challenges and researches cybersecurity topics.</p>
+
+          <div class="btn-row reveal">
+            <a href="#projects" data-tab="projects" class="btn-primary">View My Projects <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#about" data-tab="about" class="btn-outline"><i class="fa-regular fa-user"></i> About Me</a>
+          </div>
+        </div>
+
+        <!-- PHOTO with neon purple animation (no frame) -->
+        <div class="home-photo reveal">
+          <div class="photo-stage" id="photo-stage">
+            <div class="aura aura-1"></div>
+            <div class="aura aura-2"></div>
+            <div class="orbit orbit-1"><i></i><i></i><i></i></div>
+            <div class="orbit orbit-2"><i></i><i></i></div>
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring delay"></div>
+            <div class="sparks" id="sparks"></div>
+            <img src="images/profile1.png" alt="Chanuka Gamage" class="profile-img" />
+            <div class="floor-glow"></div>
+          </div>
+
+          <div class="quote">
+            <i class="fa-solid fa-quote-left"></i>
+            <div class="quote-lines">
+              <span>Code</span><span>Build</span><span>Secure</span>
+              <span class="c1">Research</span><span class="c2">Innovate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- stats -->
+      <div class="container">
+        <div class="stats glass reveal">
+          <div class="stat"><i class="fa-solid fa-code"></i><div><b class="count" data-to="10" data-suffix="+">0</b><small>Projects</small></div></div>
+          <div class="stat"><i class="fa-solid fa-graduation-cap"></i><div><b class="count" data-to="1" data-suffix="+">0</b><small>Years Experience</small></div></div>
+          <div class="stat"><i class="fa-solid fa-layer-group"></i><div><b class="count" data-to="5" data-suffix="+">0</b><small>Technologies</small></div></div>
+          <div class="stat"><i class="fa-solid fa-trophy"></i><div><b class="count" data-to="100" data-suffix="%">0</b><small>Dedication</small></div></div>
+        </div>
+
+        <div class="connect glass reveal">
+          <b>Connect with me:</b>
+          <div class="social-row" data-social></div>
+          <a href="#contact" data-tab="contact" class="connect-cta">Let’s build something amazing <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" class="tab-section">
+      <div class="container">
+        <span class="chip reveal"><i class="fa-regular fa-user"></i> About Me</span>
+        <h2 class="sec-title reveal">Get to Know Me</h2>
+        <p class="sec-sub reveal">A brief introduction about who I am, what I do and what I aim to achieve.</p>
+
+        <div class="about-grid">
+          <div class="about-photo glass tilt reveal">
+            <div class="about-aura"></div>
+            <img src="images/profile1.png" alt="Chanuka Gamage" />
+            <div class="about-name"><b>Chanuka Gamage</b><small>Software Developer</small></div>
+          </div>
+
+          <div class="about-right">
+            <div class="glass card tilt reveal">
+              <h3><i class="fa-regular fa-file-lines"></i> Professional Summary</h3>
+              <p>I am a passionate and motivated Information Technology undergraduate with a strong interest in Cybersecurity, Network Engineering, Cloud Computing, Artificial Intelligence, and Software Development. I enjoy exploring emerging technologies, solving complex technical challenges, and developing innovative solutions through practical projects and continuous learning. I am continuously expanding my technical knowledge and problem-solving skills to prepare for a successful career in the IT industry. My ambition is to become a skilled technology professional and contribute to building secure, intelligent, and reliable digital solutions..</p>
+            </div>
+            <div class="glass card tilt reveal">
+              <h3><i class="fa-solid fa-bullseye"></i> Career Objective</h3>
+              <p>To build a successful career in software development by creating impactful solutions, continuously learning and contributing to innovative projects.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <!-- Interests (vertical scroll) -->
+          <div class="glass card reveal">
+            <div class="card-head">
+              <h3><i class="fa-solid fa-gamepad"></i> My Interests</h3>
+            </div>
+            <div class="v-scroll icon-grid" id="interests"></div>
+          </div>
+
+          <!-- Values (vertical scroll) -->
+          <div class="glass card pink reveal">
+            <div class="card-head">
+              <h3><i class="fa-solid fa-heart"></i> What I Value</h3>
+            </div>
+            <div class="v-scroll icon-grid" id="values"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section id="skills" class="tab-section">
+      <div class="container">
+        <span class="chip reveal"><i class="fa-solid fa-code"></i> My Skills</span>
+        <h2 class="sec-title reveal">Technical &amp; Professional Skills</h2>
+        <p class="sec-sub reveal">A set of my technical abilities and soft skills I use to build quality solutions.</p>
+
+        <div class="skills-grid">
+          <!-- Technical (vertical) -->
+          <div class="glass card reveal">
+            <div class="card-head"><h3><i class="fa-solid fa-code"></i> Technical Skills</h3><small>Scroll for more ↓</small></div>
+            <p class="card-note">Technologies and tools I use for development.</p>
+            <div class="v-scroll tech-grid" id="technical"></div>
+          </div>
+
+          <!-- Soft (vertical) -->
+          <div class="glass card pink reveal">
+            <div class="card-head"><h3><i class="fa-solid fa-people-group"></i> Soft Skills</h3><small>Scroll ↓</small></div>
+            <p class="card-note">Professional skills that help me work effectively.</p>
+            <div class="v-scroll soft-list" id="soft"></div>
+          </div>
+        </div>
+
+        <!-- Tools (horizontal) -->
+        <div class="glass card reveal tools-card">
+          <div class="card-head">
+            <h3><i class="fa-solid fa-gear"></i> Tools &amp; Others</h3>
+            <div class="arrows"><button data-scroll-prev="#tools"><i class="fa-solid fa-chevron-left"></i></button><button data-scroll-next="#tools"><i class="fa-solid fa-chevron-right"></i></button></div>
+          </div>
+          <p class="card-note">Other tools and platforms I’m familiar with. Drag or use arrows →</p>
+          <div class="h-scroll tools-row" id="tools"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section id="projects" class="tab-section">
+      <div class="container">
+        <span class="chip reveal"><i class="fa-solid fa-layer-group"></i> My Projects</span>
+        <div class="title-row">
+          <div>
+            <h2 class="sec-title reveal">Featured Projects</h2>
+            <p class="sec-sub reveal">A selection of projects that demonstrate my problem-solving, design and development skills.</p>
+          </div>
+          <div class="arrows big reveal"><button data-scroll-prev="#projectList" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button><button data-scroll-next="#projectList" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button></div>
+        </div>
+
+        <div class="h-scroll project-row" id="projectList"></div>
+        <div class="scroll-hint"><i class="fa-solid fa-hand-pointer"></i> Drag, swipe or use the arrows to see more projects</div>
+
+        <div class="center"><a href="https://github.com/chanuka-gamage" target="_blank" rel="noopener" class="btn-outline big">View All Projects <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+    </section>
+
+    <!-- ===================== EDUCATION & EXPERIENCE ===================== -->
+    <section id="education" class="tab-section">
+      <div class="container">
+        <span class="chip reveal"><i class="fa-solid fa-graduation-cap"></i> Education &amp; Experience</span>
+        <h2 class="sec-title reveal">My Education, Experience &amp; Certifications</h2>
+        <p class="sec-sub reveal">My academic background, professional experience and key certifications.</p>
+
+        <div class="two-col edu-exp">
+          <!-- Education (vertical) -->
+          <div class="glass card reveal">
+            <div class="card-head"><h3><i class="fa-solid fa-graduation-cap"></i> Education</h3><small>Scroll ↓</small></div>
+            <div class="v-scroll timeline" id="eduList"></div>
+          </div>
+
+          <!-- Experience -->
+          <div class="glass card pink reveal">
+            <div class="card-head"><h3><i class="fa-solid fa-briefcase"></i> Experience</h3></div>
+            <div class="exp-list" id="expList"></div>
+          </div>
+        </div>
+
+        <!-- Certifications (vertical, clickable) -->
+        <div class="glass card reveal">
+          <div class="card-head"><h3><i class="fa-solid fa-award"></i> Certifications</h3><small>Click a certificate for details ↓</small></div>
+          <div class="v-scroll cert-list" id="certList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="tab-section">
+      <div class="container">
+        <span class="chip reveal"><i class="fa-regular fa-envelope"></i> Contact Me</span>
+        <h2 class="sec-title reveal">Let’s Work Together</h2>
+        <p class="sec-sub reveal">I’m open to internships, job opportunities and exciting collaborations. Feel free to reach out!</p>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <a class="glass info-card tilt reveal" href="mailto:shashiduchanuka@gmail.com"><span class="ic"><i class="fa-solid fa-envelope"></i></span><div><b>Email</b><small>shashiduchanuka@gmail.com</small></div></a>
+            <a class="glass info-card tilt reveal" href="tel:+94786888409"><span class="ic"><i class="fa-solid fa-phone"></i></span><div><b>Phone</b><small>+94786888409</small></div></a>
+            <div class="glass info-card tilt reveal"><span class="ic"><i class="fa-solid fa-location-dot"></i></span><div><b>Location</b><small>Colombo, Sri Lanka</small></div></div>
+            <div class="glass info-card tilt reveal"><span class="ic"><i class="fa-regular fa-calendar-check"></i></span><div><b>Availability</b><small><span class="live-dot"></span>Open for Opportunities</small></div></div>
+          </div>
+
+          <form id="contact-form" class="glass card form reveal" novalidate>
+            <h3>Send Me a Message</h3>
+            <label class="field"><i class="fa-regular fa-user"></i><input type="text" id="cf-name" placeholder="Your Name" required /></label>
+            <label class="field"><i class="fa-regular fa-envelope"></i><input type="email" id="cf-email" placeholder="Your Email" required /></label>
+            <label class="field area"><i class="fa-regular fa-message"></i><textarea id="cf-msg" rows="4" placeholder="Your Message" required></textarea></label>
+            <button type="submit" class="btn-primary full">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+            <p id="form-status" class="form-status" role="status"></p>
+          </form>
+        </div>
+
+        <div class="glass card find reveal">
+          <h3 class="center-text">Find Me Online</h3>
+          <div class="social-row big" data-social></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© <span id="year"></span> Chanuka Gamage · Built with HTML5, CSS3, JavaScript &amp; Tailwind CSS</footer>
+  <button id="to-top" class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- ===================== CERTIFICATE MODAL ===================== -->
+  <div id="cert-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box glass">
+      <button class="modal-close" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-img"><img id="m-img" alt="Certificate" /></div>
+      <div class="modal-body">
+        <span class="chip" id="m-issuer"></span>
+        <h3 id="m-title"></h3>
+        <p id="m-short" class="m-short"></p>
+        <h4><i class="fa-solid fa-gem"></i> Value</h4>
+        <p id="m-value"></p>
+        <h4><i class="fa-solid fa-star"></i> Significance</h4>
+        <p id="m-sig"></p>
+        <div class="tags" id="m-tags"></div>
+        <a id="m-link" href="#" target="_blank" rel="noopener" class="btn-primary">Verify Certificate <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
